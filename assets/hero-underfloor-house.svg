@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="960" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7f0f3"/>
+      <stop offset="1" stop-color="#f7f7f2"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="960" y1="100" x2="960" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#526574"/>
+      <stop offset="1" stop-color="#304653"/>
+    </linearGradient>
+    <linearGradient id="room" x1="950" y1="390" x2="950" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbfcfa"/>
+      <stop offset="1" stop-color="#e8ece8"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="960" y1="885" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5b5b4"/>
+      <stop offset="1" stop-color="#7d9495"/>
+    </linearGradient>
+    <pattern id="insulation" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 41.5H42" stroke="#d4dedf"/>
+      <path d="M41.5 0V42" stroke="#d4dedf"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1550" cy="180" r="74" fill="#fff" fill-opacity=".58"/>
+  <path d="M0 690C285 625 450 670 705 640c292-34 466 24 693-5 218-28 350-3 522-55v500H0V690Z" fill="#dce8e5"/>
+  <ellipse cx="960" cy="930" rx="715" ry="70" fill="#354c54" fill-opacity=".16" filter="url(#shadow)"/>
+
+  <!-- Modern home in a front cutaway -->
+  <path d="m315 380 645-286 645 286-51 32L960 155 366 412l-51-32Z" fill="url(#roof)"/>
+  <path d="m370 394 590-257 590 257v300H370V394Z" fill="#fff" stroke="#d5dedf" stroke-width="5"/>
+  <path d="M410 408h1100v251H410z" fill="url(#room)"/>
+  <path d="M405 657h1110v29H405z" fill="#8e6f58"/>
+  <path d="M405 665h1110M405 676h1110" stroke="#c7a383" stroke-width="3"/>
+  <path d="M540 658v27M760 658v27M980 658v27M1200 658v27M1400 658v27" stroke="#6e5545" stroke-opacity=".45" stroke-width="2"/>
+
+  <!-- Window and bright living room -->
+  <rect x="455" y="438" width="280" height="182" rx="5" fill="#b8d7df" stroke="#536b77" stroke-width="12"/>
+  <path d="M595 444v170M461 530h268" stroke="#fff" stroke-width="8"/>
+  <path d="M470 600c36-54 72-44 107-92 20 39 49 38 83 16 25 30 43 45 67 75H470Z" fill="#87a9a1" fill-opacity=".62"/>
+  <rect x="780" y="418" width="1.5" height="226" fill="#d6dfdf"/>
+  <rect x="1260" y="438" width="205" height="180" rx="4" fill="#bfdde3" stroke="#536b77" stroke-width="10"/>
+  <path d="M1362 444v168M1267 530h191" stroke="#fff" stroke-width="7"/>
+
+  <!-- Simple furnished room -->
+  <rect x="850" y="554" width="315" height="73" rx="22" fill="#d6dfdf"/>
+  <rect x="873" y="523" width="270" height="74" rx="27" fill="#f2f1eb" stroke="#bac8c8" stroke-width="4"/>
+  <rect x="892" y="531" width="75" height="54" rx="15" fill="#b8c9cb"/>
+  <rect x="1048" y="531" width="75" height="54" rx="15" fill="#b8c9cb"/>
+  <path d="M870 620v35M1145 620v35" stroke="#52636a" stroke-width="10" stroke-linecap="round"/>
+  <rect x="910" y="620" width="205" height="9" rx="4.5" fill="#a9896f"/>
+  <path d="M914 630v24M1110 630v24" stroke="#6f5949" stroke-width="6"/>
+  <path d="M1210 611c-9-57 18-104 56-133M1240 611c1-45 28-86 64-104M1193 611c-5-44-24-72-48-88" stroke="#63866e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1201 615h67l-10 42h-48l-9-42Z" fill="#c27e57"/>
+
+  <!-- Floor build-up: finish layer above the heating circuit -->
+  <rect x="370" y="686" width="1180" height="34" fill="#bd9270"/>
+  <path d="M370 697h1180M370 709h1180" stroke="#e4c29b" stroke-width="3"/>
+  <path d="M500 687v32M650 687v32M820 687v32M990 687v32M1160 687v32M1340 687v32" stroke="#805f49" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="370" y="720" width="1180" height="56" fill="#e8ddd0"/>
+  <rect x="370" y="776" width="1180" height="122" fill="#f4f7f5"/>
+  <rect x="370" y="776" width="1180" height="122" fill="url(#insulation)"/>
+  <rect x="370" y="898" width="1180" height="24" fill="#819598"/>
+  <path d="M370 922h1180v158H370z" fill="url(#soil)"/>
+  <path d="M370 924h1180" stroke="#fff" stroke-opacity=".8" stroke-width="5"/>
+
+  <!-- Red supply circuit loops embedded inside the floor, with blue return -->
+  <path d="M442 793h1026c18 0 18 29 0 29H462c-18 0-18 29 0 29h1006c18 0 18 29 0 29H462c-18 0-18 29 0 29h1006" stroke="#d55b4d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M442 793v116" stroke="#29789b" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="442" cy="793" r="12" fill="#d55b4d"/>
+  <circle cx="442" cy="909" r="12" fill="#29789b"/>
+
+  <!-- Ground, soft planting and a small heat-pump unit -->
+  <path d="M0 1002c150-62 284-35 388-5v83H0v-78ZM1550 996c135-50 255-45 370-3v87h-370v-84Z" fill="#7e9c8c" fill-opacity=".62"/>
+  <path d="M143 981v-93m-20 50c-33-11-43-31-45-56 30 3 52 18 59 47m23 2c33-11 44-31 46-56-30 3-52 18-60 47" stroke="#668b76" stroke-width="8" stroke-linecap="round"/>
+  <rect x="1610" y="807" width="170" height="90" rx="12" fill="#334b55"/>
+  <rect x="1628" y="823" width="98" height="58" rx="6" fill="#243943"/>
+  <circle cx="1746" cy="852" r="28" fill="#526b73"/>
+  <circle cx="1746" cy="852" r="19" fill="#243943"/>
+  <path d="M1760 852h-28m14-14v28" stroke="#8ba5aa" stroke-width="3"/>
+</svg>

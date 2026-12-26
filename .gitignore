@@ -1,0 +1,6 @@
+*-firebase-adminsdk-*.json
+
+.vercel
+.vercel
+.firebase
+*.zip

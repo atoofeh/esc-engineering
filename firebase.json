@@ -1,0 +1,22 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "*-firebase-adminsdk-*.json",
+      "**/.*",
+      "**/node_modules/**",
+      "*.pdf",
+      "*.zip",
+      "*.md",
+      "firebase-config.example.js",
+      "esc-engineering-v6 (1).html",
+      "esc-products-admin-ready (3).html"
+    ]
+  }
+}
