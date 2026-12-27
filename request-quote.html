@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14608f">
+<title>نموذج طلب دراسة كميات وأسعار - استدامة الهندسية ESC Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --brand:#14608f;
+  --brand-dark:#0e4a70;
+  --tint:#cfe3f1;
+  --accent:#f18f20;
+  --bar:#d8d8d8;
+  --frame:#f2f2f2;
+  --ink:#111111;
+  --text:#555555;
+  --slate:#213041;
+  --paper:#ffffff;
+  --line:#dbe4ec;
+  --red:#c0392b;
+  --green:#1b8a4b;
+  --font-display:"Rubik","Tajawal",Tahoma,Arial,sans-serif;
+  --font-body:"Tajawal",Tahoma,"Segoe UI",Arial,sans-serif;
+  --gutter:clamp(16px,4vw,40px);
+  --maxw:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.75}
+html[lang="en"] body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:.95rem}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{flex:none}
+.icon{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon--fill{fill:currentColor;stroke:none}
+.wrap{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 28px;border:0;border-radius:25px;background:var(--brand);color:#fff;font-family:var(--font-display);font-weight:500;font-size:1rem;transition:background-color .2s}
+.pill:hover{background:var(--brand-dark)}
+.pill:disabled{opacity:.55;cursor:not-allowed}
+.pill--sm{min-height:40px;padding:6px 18px;font-size:.92rem}
+.pill--ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.pill--ghost:hover{background:#eef5fa;color:var(--brand-dark)}
+.pill--accent{background:var(--accent);color:#10263a}
+.pill--accent:hover{background:#ffa238;color:#10263a}
+html[lang="en"] .pill{text-transform:uppercase}
+
+/* Header */
+.navbar{position:sticky;top:0;z-index:60;width:min(1240px,100%);height:100px;margin-inline:auto}
+.navbar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(216,216,216,.93);clip-path:polygon(0 0,100% 0,calc(100% - 29px) 100%,29px 100%)}
+.navbar__in{display:flex;align-items:center;gap:20px;height:100%;padding-inline:50px 54px}
+.brand img{height:76px;width:auto}
+.nav{margin-inline-start:auto}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.nav a{font-family:var(--font-display);font-weight:500;font-size:.98rem;color:var(--ink);transition:color .2s}
+.nav a:hover{color:var(--brand)}
+html[lang="en"] .nav a{font-size:.9rem;text-transform:uppercase}
+.nav__cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 16px;border-radius:20px;background:var(--brand);color:#fff!important;font-size:.9rem!important;white-space:nowrap}
+.nav__cta:hover{background:var(--brand-dark);color:#fff!important}
+.lang-btn{height:34px;min-width:46px;padding-inline:12px;border:1.5px solid var(--ink);border-radius:17px;background:none;color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:.84rem;line-height:1}
+.lang-btn:hover{background:var(--ink);color:#fff}
+.nav-search,.menu-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:none;color:var(--accent)}
+.nav-search .icon{width:28px;height:28px;stroke-width:2.8}
+.menu-btn{display:none;color:var(--ink)}
+.menu-btn .icon{width:28px;height:28px}
+
+/* Page layout */
+.quote-page{padding-block:34px 72px;background:linear-gradient(180deg,#f6f9fc 0%,#fff 220px)}
+.quote-head{max-width:940px;margin:0 auto 22px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.quote-head h1{margin:0;font-family:var(--font-display);font-size:clamp(1.45rem,2.5vw,2.05rem);color:var(--brand);line-height:1.35}
+.quote-head p{margin:4px 0 0;color:var(--text)}
+.quote-card{max-width:940px;margin-inline:auto;padding:clamp(20px,3.6vw,38px);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 16px 46px rgba(13,36,54,.08)}
+
+/* Service bar */
+.service-bar{padding:14px 16px;margin-bottom:22px;border:1.5px solid var(--tint);border-radius:14px;background:#f5fafe;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.service-bar label{font-weight:700;color:var(--slate)}
+.service-bar select{flex:1 1 260px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+
+/* Stepper */
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px;padding:0}
+.step-tab{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fafcfd;color:var(--text);text-align:start;transition:border-color .2s,background-color .2s}
+.step-tab__num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--slate);font-family:var(--font-display);font-weight:700;font-size:.88rem}
+.step-tab__label{font-size:.88rem;font-weight:700;line-height:1.3}
+.step-tab[aria-current="step"]{border-color:var(--brand);background:#eef6fb;color:var(--brand)}
+.step-tab[aria-current="step"] .step-tab__num{background:var(--brand);color:#fff}
+.step-tab.is-done{border-color:#9bd3b0;background:#f4fbf6;color:var(--green)}
+.step-tab.is-done .step-tab__num{background:var(--green);color:#fff}
+
+/* Form controls */
+.step-panel h2{margin:0 0 18px;font-family:var(--font-display);font-size:1.25rem;color:var(--slate)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label,.fieldset>legend{font-weight:700;color:var(--slate);font-size:.95rem}
+.req{color:var(--red);margin-inline-start:3px}
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="email"],
+.field select,
+.field textarea{
+  width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:1rem
+}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px rgba(20,96,143,.14)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--red);background:#fff9f8}
+.field-err{color:var(--red);font-size:.86rem;font-weight:700;min-height:1.2em}
+.field-hint{color:var(--text);font-size:.86rem}
+
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px;background:#fcfdfe}
+.fieldset[aria-invalid="true"]{border-color:var(--red);background:#fff9f8}
+.fieldset>legend{padding-inline:8px}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
+.choice{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s}
+.choice:hover{border-color:var(--brand)}
+.choice input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin:0}
+.choice:has(input:checked){border-color:var(--brand);background:#eef6fb}
+
+/* Step 2: Floors & Works */
+.shortcut-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:12px 0 16px;border-radius:12px;background:var(--frame);border:1px solid var(--line)}
+.shortcut-bar span{font-size:.9rem;color:var(--slate);font-weight:600}
+.gentle-note{padding:10px 14px;margin:12px 0;border-radius:10px;border:1px solid #f4d9ac;background:#fff8eb;color:#7a4b00;font-size:.92rem}
+
+.works-table-wrap{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.works-table{width:100%;border-collapse:collapse;background:#fff}
+.works-table th,.works-table td{padding:12px 10px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);text-align:center;vertical-align:middle}
+.works-table th:last-child,.works-table td:last-child{border-inline-end:0}
+.works-table tr:last-child td{border-bottom:0}
+.works-table thead th{background:#f3f7fa;color:var(--slate);font-size:.86rem;font-weight:700}
+.works-table thead tr.group-row th{background:#e7f0f7;font-size:.82rem;color:var(--brand)}
+.works-table tbody th{text-align:start;background:#fafcfd;color:var(--slate);font-weight:700;min-width:140px}
+.works-table input[type="checkbox"]{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+
+.works-cards{display:none;flex-direction:column;gap:12px}
+.floor-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.floor-card__title{margin:0 0 10px;font-family:var(--font-display);font-size:1.05rem;color:var(--brand)}
+.floor-card__sub{margin:10px 0 6px;font-size:.84rem;font-weight:700;color:var(--slate)}
+.floor-card__list{display:flex;flex-direction:column;gap:8px}
+
+/* Step 3: Files & Notes */
+.upload-box{padding:18px;border:1.5px dashed #9fb8ca;border-radius:14px;background:#fafcfd;text-align:center}
+.upload-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;text-align:start}
+.upload-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.upload-item__meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;color:var(--ink)}
+.upload-item__del{min-height:34px;padding:4px 12px;border:1px solid #e3b4ae;border-radius:8px;background:#fff;color:var(--red);font-weight:700}
+.upload-item__del:hover{background:var(--red);color:#fff}
+.char-count{font-size:.84rem;color:var(--text);text-align:end}
+
+/* Step 4: Review & Success */
+.review-sec{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:#fafcfd}
+.review-sec__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.review-sec__head h3{margin:0;font-size:1.05rem;color:var(--brand)}
+.review-edit{padding:4px 12px;border:1px solid var(--brand);border-radius:8px;background:#fff;color:var(--brand);font-weight:700;font-size:.86rem}
+.review-edit:hover{background:var(--brand);color:#fff}
+.review-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0}
+.review-dl dt{font-size:.82rem;color:var(--text);font-weight:700}
+.review-dl dd{margin:2px 0 0;color:var(--ink);font-weight:500}
+.consent-box{padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#f7fafc;margin-top:14px}
+.consent-box a{color:var(--brand);text-decoration:underline;font-weight:700}
+.success-box{text-align:center;padding:clamp(20px,4vw,40px)}
+.ref-badge{display:inline-block;margin:14px 0;padding:10px 22px;border-radius:12px;background:#eef6fb;border:1.5px solid var(--brand);color:var(--brand);font-family:var(--font-display);font-size:1.35rem;font-weight:700;direction:ltr}
+.success-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.form-actions__group{display:flex;flex-wrap:wrap;gap:10px}
+.status-banner{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700}
+.status-banner[data-kind="error"]{background:#fdeeee;border:1px solid #f2b8b5;color:var(--red)}
+.status-banner[data-kind="info"]{background:#eef6fb;border:1px solid var(--tint);color:var(--brand)}
+
+/* Footer */
+.footer{position:relative;color:#fff;background:var(--slate);overflow:hidden}
+.footer__in{position:relative;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px;padding-block:54px 44px}
+.footer h2{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#fff;margin:0 0 18px}
+.footer__list li{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.footer__list a:hover{text-decoration:underline}
+.search{display:flex;width:100%;max-width:420px;height:44px;margin-top:12px}
+.search input{flex:1;min-width:0;height:100%;padding-inline:16px;border:0;background:#fff;color:var(--ink)}
+.search button{display:grid;place-items:center;width:54px;height:100%;border:0;background:var(--brand);color:#fff}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.22)}
+.footer__bottom-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.copy{margin:0;font-size:.94rem}
+.footer__social{display:flex;gap:18px}
+
+/* Floating buttons: desktop only so they never cover form fields or Next/Submit on mobile */
+.float{position:fixed;inset-inline-end:20px;top:50%;z-index:70;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px}
+.float > *{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.float a:hover{background:var(--brand-dark)}
+.float .icon{width:28px;height:28px}
+
+@media (max-width:960px){
+  .float{display:none}
+  .stepper{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .navbar{height:78px}
+  .navbar::before{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%)}
+  .navbar__in{gap:6px;padding-inline:22px}
+  .brand img{height:60px}
+  .menu-btn{display:grid}
+  .lang-btn{margin-inline:auto 4px}
+  .nav{display:none;position:absolute;top:100%;inset-inline:14px;margin:0;padding:6px 22px 14px;background:#e3e3e3;box-shadow:0 14px 24px -12px rgba(0,0,0,.4)}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0}
+  .nav a{display:block;padding:11px 2px;border-bottom:1px solid #cfcfcf}
+  .nav li:last-child a{border-bottom:0}
+  .grid-2{grid-template-columns:1fr}
+  .footer__in{grid-template-columns:1fr}
+  .footer__bottom-in{flex-direction:column;padding-block:14px;text-align:center}
+}
+@media (max-width:759px){
+  .works-table-wrap{display:none}
+  .works-cards{display:flex}
+}
+@media (max-width:480px){
+  .stepper{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12 2zm5.7 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1a16.3 16.3 0 0 1-1.6-.6 10.7 10.7 0 0 1-4.6-4c-.5-.7-1.1-1.9-1.1-3.1 0-1.1.6-1.7.8-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.8-1c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.5.3.1.2.1.9-.2 1.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+</svg>
+
+<header class="navbar">
+  <div class="navbar__in">
+    <a class="brand" href="/#home" aria-label="استدامة الهندسية" data-i18n-attr="aria-label:brand_label">
+      <img src="assets/esc-engineering-logo.png" alt="ESC Engineering">
+    </a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية" data-i18n-attr="aria-label:nav_label">
+      <ul>
+        <li><a href="/#home" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="/#about" data-i18n="nav_about">من نحن</a></li>
+        <li><a href="/#services" data-i18n="nav_services">خدماتنا</a></li>
+        <li><a href="/#products" data-i18n="nav_products">المنتجات</a></li>
+        <li><a href="/#why" data-i18n="nav_why">لماذا استدامة</a></li>
+        <li><a href="/#contact" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li><a class="nav__cta" href="/request-quote" data-i18n="nav_quote">اطلب عرض سعر</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch to English">EN</button>
+    <button class="nav-search" id="nav-search" type="button" aria-label="البحث في الصفحة" data-i18n-attr="aria-label:search_label"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="فتح القائمة"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main class="quote-page">
+  <div class="wrap">
+    <div class="quote-head" data-find>
+      <div>
+        <h1 data-i18n="page_h1">نموذج طلب دراسة كميات وأسعار</h1>
+        <p data-i18n="page_sub">أدخل تفاصيل المشروع والأعمال المطلوبة للحصول على دراسة هندسية وعرض سعر مناسب.</p>
+      </div>
+      <button type="button" class="pill pill--sm pill--ghost" id="clearFormBtn" data-i18n="clear_form">مسح النموذج</button>
+    </div>
+
+    <div class="quote-card" id="quoteCard">
+      <div class="service-bar" id="serviceBar" data-find>
+        <label for="requestedService" data-i18n="req_service_label">الخدمة المطلوبة</label>
+        <select id="requestedService" name="requestedService"></select>
+      </div>
+
+      <nav class="stepper" aria-label="مراحل النموذج" id="stepper">
+        <button type="button" class="step-tab" data-step="1" aria-current="step"><span class="step-tab__num">1</span><span class="step-tab__label" data-i18n="step1_short">المشروع والتواصل</span></button>
+        <button type="button" class="step-tab" data-step="2"><span class="step-tab__num">2</span><span class="step-tab__label" data-i18n="step2_short">الطوابق والأعمال</span></button>
+        <button type="button" class="step-tab" data-step="3"><span class="step-tab__num">3</span><span class="step-tab__label" data-i18n="step3_short">طلبات عرض الأسعار</span></button>
+        <button type="button" class="step-tab" data-step="4"><span class="step-tab__num">4</span><span class="step-tab__label" data-i18n="step4_short">المراجعة والإرسال</span></button>
+      </nav>
+
+      <form id="quoteForm" novalidate>
+        <!-- Honeypot -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="companyWebsite">Website</label>
+          <input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- Step 1 -->
+        <section class="step-panel" id="step-1" data-step-panel="1">
+          <h2 data-i18n="step1_h">1. بيانات المشروع والتواصل</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="ownerName"><span data-i18n="lbl_owner">مشروع السادة</span><span class="req">*</span></label>
+              <input id="ownerName" name="ownerName" type="text" autocomplete="name" required aria-describedby="err-ownerName">
+              <div class="field-err" id="err-ownerName" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="clientPhone"><span data-i18n="lbl_phone">رقم التلفون</span><span class="req">*</span></label>
+              <input id="clientPhone" name="clientPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="079XXXXXXX" required aria-describedby="err-clientPhone">
+              <div class="field-err" id="err-clientPhone" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="clientEmail" data-i18n="lbl_email">البريد الإلكتروني (اختياري)</label>
+              <input id="clientEmail" name="clientEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" aria-describedby="err-clientEmail">
+              <div class="field-err" id="err-clientEmail" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="location"><span data-i18n="lbl_location">موقع المشروع (المدينة / المنطقة)</span><span class="req">*</span></label>
+              <input id="location" name="location" type="text" required aria-describedby="err-location">
+              <div class="field-err" id="err-location" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="supervisingEngineerName" data-i18n="lbl_sup_name">المهندس المشرف (اختياري)</label>
+              <input id="supervisingEngineerName" name="supervisingEngineerName" type="text">
+            </div>
+            <div class="field">
+              <label for="supervisingEngineerPhone" data-i18n="lbl_sup_phone">هاتف المهندس المشرف (اختياري)</label>
+              <input id="supervisingEngineerPhone" name="supervisingEngineerPhone" type="tel" inputmode="tel" dir="ltr" aria-describedby="err-supervisingEngineerPhone">
+              <div class="field-err" id="err-supervisingEngineerPhone" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="mechanicalTechName" data-i18n="lbl_mech_name">فني الميكانيك (اختياري)</label>
+              <input id="mechanicalTechName" name="mechanicalTechName" type="text">
+            </div>
+            <div class="field">
+              <label for="mechanicalTechPhone" data-i18n="lbl_mech_phone">هاتف فني الميكانيك (اختياري)</label>
+              <input id="mechanicalTechPhone" name="mechanicalTechPhone" type="tel" inputmode="tel" dir="ltr" aria-describedby="err-mechanicalTechPhone">
+              <div class="field-err" id="err-mechanicalTechPhone" role="alert"></div>
+            </div>
+          </div>
+
+          <fieldset class="fieldset" id="fs-projectType" aria-describedby="err-projectType">
+            <legend><span data-i18n="lbl_proj_type">المشروع عبارة عن</span><span class="req">*</span></legend>
+            <div class="choice-grid" id="projectTypeChoices"></div>
+            <div class="field-err" id="err-projectType" role="alert"></div>
+          </fieldset>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step-panel" id="step-2" data-step-panel="2" hidden>
+          <h2 data-i18n="step2_h">2. الطوابق والأعمال المطلوبة</h2>
+          <fieldset class="fieldset" id="fs-floors" aria-describedby="err-floors">
+            <legend><span data-i18n="lbl_floors_pick">اختر طوابق المشروع</span><span class="req">*</span></legend>
+            <div class="choice-grid" id="floorChoices"></div>
+            <div class="field-err" id="err-floors" role="alert"></div>
+          </fieldset>
+
+          <div id="worksArea" hidden>
+            <div class="shortcut-bar">
+              <span data-i18n="apply_all_hint">يمكنك نسخ أعمال أول طابق محدد إلى باقي الطوابق دفعة واحدة:</span>
+              <button type="button" class="pill pill--sm pill--ghost" id="applyAllBtn" data-i18n="apply_all_btn">تطبيق على جميع الطوابق</button>
+            </div>
+            <div class="gentle-note" id="emptyFloorNote" role="status" aria-live="polite" hidden></div>
+            <div class="works-table-wrap" id="worksTableWrap"></div>
+            <div class="works-cards" id="worksCardsWrap"></div>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step-panel" id="step-3" data-step-panel="3" hidden>
+          <h2 data-i18n="step3_h">3. طلبات في عرض الأسعار والملاحظات</h2>
+          <fieldset class="fieldset" id="fs-quotations">
+            <legend data-i18n="lbl_quotations">طلبات في عرض الأسعار (اختياري)</legend>
+            <div class="choice-grid" id="quotationChoices"></div>
+            <div class="field" id="otherQuotationWrap" hidden style="margin-top:12px">
+              <label for="otherQuotationText"><span data-i18n="lbl_other_text">اذكر التفاصيل الأخرى</span><span class="req">*</span></label>
+              <input id="otherQuotationText" name="otherQuotationText" type="text" maxlength="300" aria-describedby="err-otherQuotationText">
+              <div class="field-err" id="err-otherQuotationText" role="alert"></div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="notes" data-i18n="lbl_notes">ملاحظات (اختياري)</label>
+            <textarea id="notes" name="notes" maxlength="1000" aria-describedby="notesCount"></textarea>
+            <div class="char-count" id="notesCount">0 / 1000</div>
+          </div>
+
+          <div class="field">
+            <label for="drawingsInput" data-i18n="lbl_drawings">مخططات المشروع (اختياري - PDF أو JPG أو PNG، بحد أقصى 5 ملفات، 10 ميجابايت لكل ملف)</label>
+            <div class="upload-box">
+              <input id="drawingsInput" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
+              <button type="button" class="pill pill--sm pill--ghost" id="pickDrawingsBtn" data-i18n="btn_pick_files">اختيار المخططات</button>
+              <p class="field-hint" style="margin:8px 0 0" data-i18n="hint_files">لن يتم فقدان إجاباتك عند تحديث الصفحة، أما الملفات فيجب إعادة إرفاقها إذا أُغلق المتصفح.</p>
+              <div class="upload-list" id="uploadList"></div>
+            </div>
+            <div class="field-err" id="err-drawings" role="alert"></div>
+          </div>
+
+          <div class="field-err" id="err-step3Summary" role="alert"></div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step-panel" id="step-4" data-step-panel="4" hidden>
+          <h2 data-i18n="step4_h">4. مراجعة الطلب وإرساله</h2>
+          <div id="reviewContainer"></div>
+
+          <div class="consent-box">
+            <label class="choice" style="border:0;padding:0;background:transparent">
+              <input type="checkbox" id="consentCheck" aria-describedby="err-consent">
+              <span>
+                <span data-i18n="lbl_consent">أوافق على تواصل شركة استدامة الهندسية معي بخصوص هذا الطلب وفق</span>
+                <a href="/privacy" target="_blank" rel="noopener" data-i18n="lbl_privacy_link">سياسة الخصوصية</a><span class="req">*</span>
+              </span>
+            </label>
+            <div class="field-err" id="err-consent" role="alert"></div>
+          </div>
+        </section>
+
+        <div class="status-banner" id="submitBanner" role="status" aria-live="polite" hidden></div>
+
+        <div class="form-actions" id="formActions">
+          <button type="button" class="pill pill--ghost" id="prevBtn" hidden data-i18n="btn_back">السابق</button>
+          <div class="form-actions__group" style="margin-inline-start:auto">
+            <button type="button" class="pill" id="nextBtn" data-i18n="btn_next">التالي</button>
+            <button type="submit" class="pill pill--accent" id="submitBtn" hidden data-i18n="btn_submit">إرسال الطلب</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="success-box" id="successBox" hidden>
+        <h2 style="color:var(--green);margin-top:0" data-i18n="success_h">تم استلام طلب دراسة الكميات والأسعار بنجاح</h2>
+        <p data-i18n="success_p">شكراً لتواصلكم مع شركة استدامة الهندسية. الرقم المرجعي لطلبكم هو:</p>
+        <div class="ref-badge" id="refNumberText">ESC-2026-0001</div>
+        <div class="success-actions">
+          <a class="pill" id="whatsappContinueBtn" href="https://wa.me/962795807729" target="_blank" rel="noopener" data-i18n="btn_wa_continue">تابع عبر واتساب</a>
+          <a class="pill pill--ghost" href="/" data-i18n="btn_home">العودة للرئيسية</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap footer__in">
+    <div data-find>
+      <h2 data-i18n="ft_contact_h">تواصل معنا الآن</h2>
+      <ul class="footer__list">
+        <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962795807729"><span class="ltr">0795807729</span></a></li>
+        <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/962795807729" target="_blank" rel="noopener" data-i18n="ft_wa">راسلنا عبر واتساب</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ft_loc">عمان - أم السماق - شارع النامية</span></li>
+      </ul>
+    </div>
+    <div data-find>
+      <h2 data-i18n="ft_about_h">عن الشركة</h2>
+      <p style="margin:0 0 14px;color:#d8e3ec" data-i18n="about_p">شركة استدامة الهندسية للتدفئة والميكانيك، نعمل على تقديم حلول هندسية متكاملة بجودة عالية، وخبرة تمتد لسنوات في مجال التدفئة والميكانيك.</p>
+      <a class="pill pill--sm" href="/#about" data-i18n="ft_more">اقرأ المزيد</a>
+    </div>
+    <div>
+      <h2 data-i18n="search_label">البحث في الصفحة</h2>
+      <form class="search" id="search" role="search">
+        <input id="search-q" type="search" placeholder="ابحث في الصفحة..." aria-label="ابحث في الصفحة" autocomplete="off" data-i18n-attr="placeholder:search_ph,aria-label:search_label">
+        <button type="submit" aria-label="بحث" data-i18n-attr="aria-label:search_go"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      </form>
+      <p id="search-msg" role="status" style="min-height:1.4em;margin:8px 0 0;color:#ffd9a8;font-size:.9rem"></p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="wrap footer__bottom-in">
+      <p class="copy" data-i18n="copy">جميع الحقوق محفوظة - شركة استدامة الهندسية 2026</p>
+      <ul class="footer__social" aria-label="حسابات التواصل">
+        <li><a href="https://www.facebook.com/profile.php?id=61590422797057&locale=ar_AR" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a></li>
+        <li><a href="https://wa.me/962795807729" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="float" role="group" aria-label="تواصل سريع">
+  <a href="https://www.facebook.com/profile.php?id=61590422797057&locale=ar_AR" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.1H7.3v3h2.6V21h3.5z"/></svg></a>
+  <a href="https://wa.me/962795807729" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+</div>
+
+<script type="module">
+const DRAFT_KEY = 'esc-quote-draft-v1';
+const SERVICES = [
+  { key: '', ar: 'غير محدد', en: 'Not specified' },
+  { key: 'plumbing_mechanical', ar: 'الأعمال الصحية والميكانيكية', en: 'Plumbing & Mechanical Works' },
+  { key: 'heat_pump', ar: 'الهيت بامب', en: 'Heat Pumps' },
+  { key: 'pool_jacuzzi', ar: 'تدفئة المسابح والجاكوزي', en: 'Pool & Jacuzzi Heating' },
+  { key: 'underfloor_heating', ar: 'أنظمة التدفئة تحت البلاط', en: 'Underfloor Heating Systems' }
+];
+const PROJECT_TYPES = [
+  { key: 'residential_villa', ar: 'فيلا سكنية', en: 'Residential villa' },
+  { key: 'private_housing', ar: 'إسكان خاص', en: 'Private housing' },
+  { key: 'housing_projects', ar: 'إسكانات', en: 'Housing projects' },
+  { key: 'commercial_complex', ar: 'مجمع تجاري', en: 'Commercial complex' }
+];
+const FLOORS = [
+  { key: 'second_basement', ar: 'التسوية الثانية', en: 'Second basement' },
+  { key: 'first_basement', ar: 'التسوية الأولى', en: 'First basement' },
+  { key: 'ground', ar: 'الأرضي', en: 'Ground floor' },
+  { key: 'first', ar: 'الأول', en: 'First floor' },
+  { key: 'second', ar: 'الثاني', en: 'Second floor' },
+  { key: 'third', ar: 'الثالث', en: 'Third floor' },
+  { key: 'roof', ar: 'الروف', en: 'Roof' }
+];
+const MAIN_WORKS = [
+  { key: 'hot_cold_water', ar: 'تمديدات المياه الباردة والساخنة', en: 'Hot and cold water piping' },
+  { key: 'underfloor_heating', ar: 'تمديدات التدفئة تحت البلاط', en: 'Underfloor heating piping' },
+  { key: 'radiator_heating', ar: 'تمديدات التدفئة بالراديترات', en: 'Radiator heating piping' }
+];
+const OPTIONAL_WORKS = [
+  { key: 'room_temp_controls', ar: 'أجهزة التحكم بحرارة كل غرفة', en: 'Individual room temperature controls' },
+  { key: 'insulation_fixing', ar: 'العزل والتثبيت', en: 'Insulation and fixing' }
+];
+const ALL_WORKS = [...MAIN_WORKS, ...OPTIONAL_WORKS];
+const QUOTATION_ITEMS = [
+  { key: 'heat_pump_heating', ar: 'هيت بمب للتدفئة', en: 'Heat pump for heating' },
+  { key: 'heat_pump_hot_water', ar: 'هيت بمب للماء الساخن', en: 'Heat pump for hot water' },
+  { key: 'gas_boiler_floors', ar: 'بويلر غاز في الطوابق', en: 'Gas boiler on each floor' },
+  { key: 'gas_boiler_room_cylinder', ar: 'بويلر غاز في غرفة بويلر + سلندر', en: 'Gas boiler in a boiler room + cylinder' },
+  { key: 'other_drainage_works', ar: 'باقي الأعمال من تمديدات صرف صحي وغيرها', en: 'Remaining works such as drainage piping' },
+  { key: 'other', ar: 'أخرى', en: 'Other' }
+];
+
+const I18N = {
+  ar: {
+    page_h1: 'نموذج طلب دراسة كميات وأسعار',
+    page_sub: 'أدخل تفاصيل المشروع والأعمال المطلوبة للحصول على دراسة هندسية وعرض سعر مناسب.',
+    clear_form: 'مسح النموذج',
+    req_service_label: 'الخدمة المطلوبة',
+    step1_short: 'المشروع والتواصل', step2_short: 'الطوابق والأعمال', step3_short: 'طلبات عرض الأسعار', step4_short: 'المراجعة والإرسال',
+    step1_h: '1. بيانات المشروع والتواصل',
+    lbl_owner: 'مشروع السادة', lbl_phone: 'رقم التلفون', lbl_email: 'البريد الإلكتروني (اختياري)',
+    lbl_location: 'موقع المشروع (المدينة / المنطقة)', lbl_sup_name: 'المهندس المشرف (اختياري)',
+    lbl_sup_phone: 'هاتف المهندس المشرف (اختياري)', lbl_mech_name: 'فني الميكانيك (اختياري)',
+    lbl_mech_phone: 'هاتف فني الميكانيك (اختياري)', lbl_proj_type: 'المشروع عبارة عن',
+    step2_h: '2. الطوابق والأعمال المطلوبة', lbl_floors_pick: 'اختر طوابق المشروع',
+    apply_all_hint: 'يمكنك نسخ أعمال أول طابق محدد إلى باقي الطوابق دفعة واحدة:',
+    apply_all_btn: 'تطبيق على جميع الطوابق',
+    main_works_group: 'الأعمال الأساسية', optional_items_group: 'بنود اختيارية', floor_col: 'الطابق',
+    step3_h: '3. طلبات في عرض الأسعار والملاحظات', lbl_quotations: 'طلبات في عرض الأسعار (اختياري)',
+    lbl_other_text: 'اذكر التفاصيل الأخرى', lbl_notes: 'ملاحظات (اختياري)',
+    lbl_drawings: 'مخططات المشروع (اختياري - PDF أو JPG أو PNG، بحد أقصى 5 ملفات، 10 ميجابايت لكل ملف)',
+    btn_pick_files: 'اختيار المخططات',
+    hint_files: 'لن يتم فقدان إجاباتك عند تحديث الصفحة، أما الملفات فيجب إعادة إرفاقها إذا أُغلق المتصفح.',
+    step4_h: '4. مراجعة الطلب وإرساله',
+    lbl_consent: 'أوافق على تواصل شركة استدامة الهندسية معي بخصوص هذا الطلب وفق',
+    lbl_privacy_link: 'سياسة الخصوصية',
+    btn_back: 'السابق', btn_next: 'التالي', btn_submit: 'إرسال الطلب',
+    success_h: 'تم استلام طلب دراسة الكميات والأسعار بنجاح',
+    success_p: 'شكراً لتواصلكم مع شركة استدامة الهندسية. الرقم المرجعي لطلبكم هو:',
+    btn_wa_continue: 'تابع عبر واتساب', btn_home: 'العودة للرئيسية',
+    nav_home:'الرئيسية',nav_about:'من نحن',nav_services:'خدماتنا',nav_products:'المنتجات',nav_why:'لماذا استدامة',nav_contact:'تواصل معنا',nav_quote:'اطلب عرض سعر',
+    ft_contact_h:'تواصل معنا الآن',ft_wa:'راسلنا عبر واتساب',ft_loc:'عمان - أم السماق - شارع النامية',
+    ft_about_h:'عن الشركة',about_p:'شركة استدامة الهندسية للتدفئة والميكانيك، نعمل على تقديم حلول هندسية متكاملة بجودة عالية، وخبرة تمتد لسنوات في مجال التدفئة والميكانيك.',
+    ft_more:'اقرأ المزيد',copy:'جميع الحقوق محفوظة - شركة استدامة الهندسية 2026',
+    search_label:'البحث في الصفحة',search_ph:'ابحث في الصفحة...',search_go:'بحث',
+    brand_label:'استدامة الهندسية',nav_label:'القائمة الرئيسية',
+    err_required: 'هذا الحقل مطلوب.',
+    err_phone: 'يرجى إدخال رقم هاتف أردني أو دولي صحيح.',
+    err_email: 'يرجى إدخال بريد إلكتروني صحيح.',
+    err_proj_type: 'يرجى اختيار نوع المشروع.',
+    err_floors: 'يرجى اختيار طابق واحد على الأقل.',
+    err_other_text: 'يرجى توضيح الطلب عند اختيار "أخرى".',
+    err_step3_empty: 'يرجى اختيار عمل واحد على الأقل في الطوابق، أو طلب في عرض الأسعار، أو خدمة مطلوبة، أو كتابة ملاحظة.',
+    err_consent: 'يرجى الموافقة على التواصل قبل إرسال الطلب.',
+    err_files_max: 'الحد الأقصى 5 ملفات فقط.',
+    err_file_type: 'يُسمح فقط بملفات PDF و JPG و PNG.',
+    err_file_size: 'حجم الملف يتجاوز 10 ميجابايت.',
+    gentle_empty_floors: 'ملاحظة: لم تختر أي أعمال للطوابق التالية (يمكنك المتابعة إذا رغبت): ',
+    edit: 'تعديل', none: 'لا يوجد', remove: 'حذف',
+    confirm_clear: 'هل تريد مسح جميع البيانات المدخلة في النموذج؟',
+    uploading: 'جاري رفع المخططات وإرسال الطلب...',
+    submit_fail: 'تعذر إرسال الطلب حالياً. تم الاحتفاظ بجميع إجاباتك، يرجى المحاولة مرة أخرى.',
+    wa_prefill: 'مرحباً، أرسلت طلب دراسة كميات وأسعار برقم مرجعي: ',
+    no_search: 'لا توجد نتائج مطابقة في هذه الصفحة'
+  },
+  en: {
+    page_h1: 'Request a Quantity & Price Study',
+    page_sub: 'Enter your project details and required works to receive an engineering study and quotation.',
+    clear_form: 'Clear form',
+    req_service_label: 'Requested service',
+    step1_short: 'Project & Contacts', step2_short: 'Floors & Works', step3_short: 'Quotation Requests', step4_short: 'Review & Submit',
+    step1_h: '1. Project and Contacts',
+    lbl_owner: 'Project owner name', lbl_phone: 'Client phone', lbl_email: 'Client email (optional)',
+    lbl_location: 'Project location (city / area)', lbl_sup_name: 'Supervising engineer (optional)',
+    lbl_sup_phone: 'Supervising engineer phone (optional)', lbl_mech_name: 'Mechanical technician (optional)',
+    lbl_mech_phone: 'Mechanical technician phone (optional)', lbl_proj_type: 'Project type',
+    step2_h: '2. Floors and Works', lbl_floors_pick: 'Which floors does the project have?',
+    apply_all_hint: 'Copy works from the first selected floor to all selected floors:',
+    apply_all_btn: 'Apply to all floors',
+    main_works_group: 'Core Works', optional_items_group: 'Optional items', floor_col: 'Floor',
+    step3_h: '3. Quotation Requests & Notes', lbl_quotations: 'Quotation requests (optional)',
+    lbl_other_text: 'Please specify other request', lbl_notes: 'Notes (optional)',
+    lbl_drawings: 'Project drawings (optional - PDF, JPG or PNG, max 5 files, 10 MB each)',
+    btn_pick_files: 'Choose Drawings',
+    hint_files: 'Your answers are saved automatically on refresh; attached files must be re-selected if the tab closes.',
+    step4_h: '4. Review and Submit',
+    lbl_consent: 'I consent to ESC Engineering contacting me regarding this request under the',
+    lbl_privacy_link: 'Privacy Policy',
+    btn_back: 'Back', btn_next: 'Next', btn_submit: 'Submit Request',
+    success_h: 'Your Quantity & Price Study Request Was Received',
+    success_p: 'Thank you for contacting ESC Engineering. Your reference number is:',
+    btn_wa_continue: 'Continue on WhatsApp', btn_home: 'Back to Home',
+    nav_home:'Home',nav_about:'About Us',nav_services:'Services',nav_products:'Products',nav_why:'Why ESC',nav_contact:'Contact Us',nav_quote:'Request a Quote',
+    ft_contact_h:'Contact Us Now',ft_wa:'Message us on WhatsApp',ft_loc:'Amman - Um Al Summaq - Al Namiyah Street',
+    ft_about_h:'About the Company',about_p:'ESC Engineering for heating and mechanical works. We deliver integrated engineering solutions of high quality, backed by years of experience in heating and mechanical systems.',
+    ft_more:'Read More',copy:'All rights reserved - ESC Engineering 2026',
+    search_label:'Search this page',search_ph:'Search this page...',search_go:'Search',
+    brand_label:'ESC Engineering',nav_label:'Main menu',
+    err_required: 'This field is required.',
+    err_phone: 'Please enter a valid Jordanian or international phone number.',
+    err_email: 'Please enter a valid email address.',
+    err_proj_type: 'Please select a project type.',
+    err_floors: 'Please select at least one floor.',
+    err_other_text: 'Please specify details when "Other" is selected.',
+    err_step3_empty: 'Please select at least one floor work, quotation request, requested service, or enter a note.',
+    err_consent: 'Please agree to be contacted before submitting.',
+    err_files_max: 'Maximum 5 files allowed.',
+    err_file_type: 'Only PDF, JPG, and PNG files are allowed.',
+    err_file_size: 'File exceeds the 10 MB limit.',
+    gentle_empty_floors: 'Reminder: No works are selected yet for: ',
+    edit: 'Edit', none: 'None', remove: 'Remove',
+    confirm_clear: 'Clear all entered answers in this form?',
+    uploading: 'Uploading drawings and submitting request...',
+    submit_fail: 'Could not submit your request right now. All your answers were kept — please try again.',
+    wa_prefill: 'Hello, I submitted a Quantity & Price Study request. Reference: ',
+    no_search: 'No matching results on this page'
+  }
+};
+
+let lang = 'ar';
+let currentStep = 1;
+let maxVisitedStep = 1;
+let isSubmitting = false;
+let selectedFiles = [];
+
+const state = {
+  requestedService: '',
+  ownerName: '',
+  clientPhone: '',
+  clientEmail: '',
+  location: '',
+  supervisingEngineerName: '',
+  supervisingEngineerPhone: '',
+  mechanicalTechName: '',
+  mechanicalTechPhone: '',
+  projectType: '',
+  floors: [],
+  floorWorks: {},
+  quotationRequests: [],
+  otherQuotationText: '',
+  notes: '',
+  consentAccepted: false
+};
+
+const $ = (id) => document.getElementById(id);
+const t = (k) => I18N[lang][k] || k;
+const labelOf = (item) => item ? item[lang] : '';
+
+function normalizeDigits(str) {
+  return String(str || '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+}
+
+function normalizePhone(raw) {
+  const ascii = normalizeDigits(raw).trim();
+  const hasPlus = ascii.startsWith('+');
+  const digits = ascii.replace(/\D/g, '');
+  return hasPlus ? '+' + digits : digits;
+}
+
+function isValidPhone(raw) {
+  const p = normalizePhone(raw);
+  if (!p) return false;
+  if (/^07[789]\d{7}$/.test(p) || /^07\d{8}$/.test(p)) return true;
+  if (/^\+9627\d{8}$/.test(p) || /^009627\d{8}$/.test(p)) return true;
+  if (/^\+[1-9]\d{6,14}$/.test(p) || /^00[1-9]\d{6,14}$/.test(p)) return true;
+  return false;
+}
+
+function isValidEmail(raw) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw || '').trim());
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ state, currentStep, maxVisitedStep }));
+  } catch (e) {}
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.state) {
+        Object.assign(state, parsed.state);
+        currentStep = Math.min(4, Math.max(1, Number(parsed.currentStep) || 1));
+        maxVisitedStep = Math.min(4, Math.max(currentStep, Number(parsed.maxVisitedStep) || 1));
+      }
+    }
+  } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  const svc = params.get('service');
+  if (svc && SERVICES.some((s) => s.key === svc && s.key !== '')) {
+    state.requestedService = svc;
+  }
+}
+
+function renderServiceOptions() {
+  const sel = $('requestedService');
+  sel.innerHTML = '';
+  SERVICES.forEach((s) => {
+    const opt = document.createElement('option');
+    opt.value = s.key;
+    opt.textContent = labelOf(s);
+    if (state.requestedService === s.key) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function renderProjectTypes() {
+  const wrap = $('projectTypeChoices');
+  wrap.innerHTML = '';
+  PROJECT_TYPES.forEach((pt) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'choice';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'projectType';
+    input.value = pt.key;
+    input.checked = state.projectType === pt.key;
+    input.addEventListener('change', () => {
+      state.projectType = pt.key;
+      setFieldError('projectType', '');
+      saveDraft();
+    });
+    const span = document.createElement('span');
+    span.textContent = labelOf(pt);
+    lbl.append(input, span);
+    wrap.appendChild(lbl);
+  });
+}
+
+function renderFloorChoices() {
+  const wrap = $('floorChoices');
+  wrap.innerHTML = '';
+  FLOORS.forEach((fl) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'choice';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = fl.key;
+    input.checked = state.floors.includes(fl.key);
+    input.addEventListener('change', () => {
+      if (input.checked) {
+        if (!state.floors.includes(fl.key)) state.floors.push(fl.key);
+        state.floors.sort((a, b) => FLOORS.findIndex((x) => x.key === a) - FLOORS.findIndex((x) => x.key === b));
+      } else {
+        state.floors = state.floors.filter((k) => k !== fl.key);
+      }
+      setFieldError('floors', '');
+      renderWorksMatrix();
+      saveDraft();
+    });
+    const span = document.createElement('span');
+    span.textContent = labelOf(fl);
+    lbl.append(input, span);
+    wrap.appendChild(lbl);
+  });
+}
+
+function updateEmptyFloorReminder() {
+  const note = $('emptyFloorNote');
+  const empty = state.floors.filter((fk) => !(state.floorWorks[fk] && state.floorWorks[fk].length));
+  if (!state.floors.length || !empty.length) {
+    note.hidden = true;
+    note.textContent = '';
+    return;
+  }
+  const names = empty.map((fk) => labelOf(FLOORS.find((f) => f.key === fk))).join('، ');
+  note.textContent = t('gentle_empty_floors') + names;
+  note.hidden = false;
+}
+
+function toggleFloorWork(floorKey, workKey, checked) {
+  const arr = Array.isArray(state.floorWorks[floorKey]) ? state.floorWorks[floorKey] : [];
+  if (checked && !arr.includes(workKey)) arr.push(workKey);
+  if (!checked) state.floorWorks[floorKey] = arr.filter((k) => k !== workKey);
+  else state.floorWorks[floorKey] = arr;
+  updateEmptyFloorReminder();
+  saveDraft();
+}
+
+function renderWorksMatrix() {
+  const area = $('worksArea');
+  const tableWrap = $('worksTableWrap');
+  const cardsWrap = $('worksCardsWrap');
+  if (!state.floors.length) {
+    area.hidden = true;
+    tableWrap.innerHTML = '';
+    cardsWrap.innerHTML = '';
+    return;
+  }
+  area.hidden = false;
+
+  // Desktop Table
+  const table = document.createElement('table');
+  table.className = 'works-table';
+  const thead = document.createElement('thead');
+  const groupTr = document.createElement('tr');
+  groupTr.className = 'group-row';
+  const thEmpty = document.createElement('th');
+  thEmpty.textContent = '';
+  const thMain = document.createElement('th');
+  thMain.colSpan = MAIN_WORKS.length;
+  thMain.textContent = t('main_works_group');
+  const thOpt = document.createElement('th');
+  thOpt.colSpan = OPTIONAL_WORKS.length;
+  thOpt.textContent = t('optional_items_group');
+  groupTr.append(thEmpty, thMain, thOpt);
+
+  const headTr = document.createElement('tr');
+  const thFloor = document.createElement('th');
+  thFloor.scope = 'col';
+  thFloor.textContent = t('floor_col');
+  headTr.appendChild(thFloor);
+  ALL_WORKS.forEach((w) => {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = labelOf(w);
+    headTr.appendChild(th);
+  });
+  thead.append(groupTr, headTr);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  state.floors.forEach((fk) => {
+    const floorObj = FLOORS.find((f) => f.key === fk);
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = labelOf(floorObj);
+    tr.appendChild(th);
+    const selected = state.floorWorks[fk] || [];
+    ALL_WORKS.forEach((w) => {
+      const td = document.createElement('td');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = selected.includes(w.key);
+      cb.setAttribute('aria-label', `${labelOf(floorObj)} - ${labelOf(w)}`);
+      cb.addEventListener('change', () => {
+        toggleFloorWork(fk, w.key, cb.checked);
+        renderWorksCardsOnly();
+      });
+      td.appendChild(cb);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  tableWrap.innerHTML = '';
+  tableWrap.appendChild(table);
+  renderWorksCardsOnly();
+  updateEmptyFloorReminder();
+}
+
+function renderWorksCardsOnly() {
+  const cardsWrap = $('worksCardsWrap');
+  cardsWrap.innerHTML = '';
+  state.floors.forEach((fk) => {
+    const floorObj = FLOORS.find((f) => f.key === fk);
+    const card = document.createElement('div');
+    card.className = 'floor-card';
+    const title = document.createElement('h3');
+    title.className = 'floor-card__title';
+    title.textContent = labelOf(floorObj);
+    card.appendChild(title);
+
+    const buildGroup = (groupLabel, list) => {
+      const sub = document.createElement('div');
+      sub.className = 'floor-card__sub';
+      sub.textContent = groupLabel;
+      card.appendChild(sub);
+      const ul = document.createElement('div');
+      ul.className = 'floor-card__list';
+      const selected = state.floorWorks[fk] || [];
+      list.forEach((w) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'choice';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = selected.includes(w.key);
+        cb.addEventListener('change', () => {
+          toggleFloorWork(fk, w.key, cb.checked);
+          renderWorksMatrix();
+        });
+        const sp = document.createElement('span');
+        sp.textContent = labelOf(w);
+        lbl.append(cb, sp);
+        ul.appendChild(lbl);
+      });
+      card.appendChild(ul);
+    };
+    buildGroup(t('main_works_group'), MAIN_WORKS);
+    buildGroup(t('optional_items_group'), OPTIONAL_WORKS);
+    cardsWrap.appendChild(card);
+  });
+}
+
+function renderQuotationChoices() {
+  const wrap = $('quotationChoices');
+  wrap.innerHTML = '';
+  QUOTATION_ITEMS.forEach((q) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'choice';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = q.key;
+    cb.checked = state.quotationRequests.includes(q.key);
+    cb.addEventListener('change', () => {
+      if (cb.checked) {
+        if (!state.quotationRequests.includes(q.key)) state.quotationRequests.push(q.key);
+      } else {
+        state.quotationRequests = state.quotationRequests.filter((k) => k !== q.key);
+      }
+      $('otherQuotationWrap').hidden = !state.quotationRequests.includes('other');
+      setFieldError('otherQuotationText', '');
+      setFieldError('step3Summary', '');
+      saveDraft();
+    });
+    const sp = document.createElement('span');
+    sp.textContent = labelOf(q);
+    lbl.append(cb, sp);
+    wrap.appendChild(lbl);
+  });
+  $('otherQuotationWrap').hidden = !state.quotationRequests.includes('other');
+}
+
+function renderFilesList() {
+  const list = $('uploadList');
+  list.innerHTML = '';
+  selectedFiles.forEach((file, idx) => {
+    const row = document.createElement('div');
+    row.className = 'upload-item';
+    const meta = document.createElement('span');
+    meta.className = 'upload-item__meta';
+    const mb = (file.size / (1024 * 1024)).toFixed(2);
+    meta.textContent = `${file.name} (${mb} MB)`;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'upload-item__del';
+    del.textContent = t('remove');
+    del.addEventListener('click', () => {
+      selectedFiles.splice(idx, 1);
+      setFieldError('drawings', '');
+      renderFilesList();
+    });
+    row.append(meta, del);
+    list.appendChild(row);
+  });
+}
+
+function setFieldError(fieldId, message) {
+  const errEl = $('err-' + fieldId);
+  if (errEl) errEl.textContent = message || '';
+  const input = $(fieldId) || $('fs-' + fieldId);
+  if (input) {
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+}
+
+function validateStep(step) {
+  let valid = true;
+  if (step === 1) {
+    const reqFields = [
+      ['ownerName', state.ownerName.trim()],
+      ['location', state.location.trim()]
+    ];
+    reqFields.forEach(([id, val]) => {
+      if (!val) { setFieldError(id, t('err_required')); valid = false; }
+      else setFieldError(id, '');
+    });
+
+    if (!state.clientPhone.trim()) { setFieldError('clientPhone', t('err_required')); valid = false; }
+    else if (!isValidPhone(state.clientPhone)) { setFieldError('clientPhone', t('err_phone')); valid = false; }
+    else setFieldError('clientPhone', '');
+
+    if (state.clientEmail.trim() && !isValidEmail(state.clientEmail)) { setFieldError('clientEmail', t('err_email')); valid = false; }
+    else setFieldError('clientEmail', '');
+
+    ['supervisingEngineerPhone', 'mechanicalTechPhone'].forEach((id) => {
+      if (state[id].trim() && !isValidPhone(state[id])) { setFieldError(id, t('err_phone')); valid = false; }
+      else setFieldError(id, '');
+    });
+
+    if (!state.projectType) { setFieldError('projectType', t('err_proj_type')); valid = false; }
+    else setFieldError('projectType', '');
+  } else if (step === 2) {
+    if (!state.floors.length) { setFieldError('floors', t('err_floors')); valid = false; }
+    else setFieldError('floors', '');
+  } else if (step === 3) {
+    if (state.quotationRequests.includes('other') && !state.otherQuotationText.trim()) {
+      setFieldError('otherQuotationText', t('err_other_text'));
+      valid = false;
+    } else {
+      setFieldError('otherQuotationText', '');
+    }
+    const hasFloorWork = state.floors.some((fk) => (state.floorWorks[fk] || []).length > 0);
+    const hasQuotation = state.quotationRequests.length > 0;
+    const hasService = Boolean(state.requestedService);
+    const hasNotes = Boolean(state.notes.trim());
+    if (!hasFloorWork && !hasQuotation && !hasService && !hasNotes) {
+      setFieldError('step3Summary', t('err_step3_empty'));
+      valid = false;
+    } else {
+      setFieldError('step3Summary', '');
+    }
+  } else if (step === 4) {
+    if (!state.consentAccepted) { setFieldError('consent', t('err_consent')); valid = false; }
+    else setFieldError('consent', '');
+  }
+  return valid;
+}
+
+function renderReview() {
+  const c = $('reviewContainer');
+  c.innerHTML = '';
+
+  const makeSec = (title, stepNum, rows) => {
+    const sec = document.createElement('section');
+    sec.className = 'review-sec';
+    const head = document.createElement('div');
+    head.className = 'review-sec__head';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review-edit';
+    btn.textContent = t('edit');
+    btn.addEventListener('click', () => goToStep(stepNum));
+    head.append(h3, btn);
+    sec.appendChild(head);
+
+    const dl = document.createElement('dl');
+    dl.className = 'review-dl';
+    rows.forEach(([k, v, isLtr]) => {
+      const box = document.createElement('div');
+      const dt = document.createElement('dt');
+      dt.textContent = k;
+      const dd = document.createElement('dd');
+      if (isLtr) dd.className = 'ltr';
+      dd.textContent = v || t('none');
+      box.append(dt, dd);
+      dl.appendChild(box);
+    });
+    sec.appendChild(dl);
+    c.appendChild(sec);
+  };
+
+  const svcObj = SERVICES.find((s) => s.key === state.requestedService);
+  const ptObj = PROJECT_TYPES.find((p) => p.key === state.projectType);
+  makeSec(t('step1_h'), 1, [
+    [t('req_service_label'), svcObj && svcObj.key ? labelOf(svcObj) : t('none')],
+    [t('lbl_owner'), state.ownerName],
+    [t('lbl_phone'), normalizePhone(state.clientPhone), true],
+    [t('lbl_email'), state.clientEmail, true],
+    [t('lbl_location'), state.location],
+    [t('lbl_proj_type'), labelOf(ptObj)],
+    [t('lbl_sup_name'), state.supervisingEngineerName],
+    [t('lbl_sup_phone'), normalizePhone(state.supervisingEngineerPhone), true],
+    [t('lbl_mech_name'), state.mechanicalTechName],
+    [t('lbl_mech_phone'), normalizePhone(state.mechanicalTechPhone), true]
+  ]);
+
+  const floorRows = state.floors.map((fk) => {
+    const fl = FLOORS.find((f) => f.key === fk);
+    const works = (state.floorWorks[fk] || []).map((wk) => labelOf(ALL_WORKS.find((w) => w.key === wk))).join('، ');
+    return [labelOf(fl), works || t('none')];
+  });
+  makeSec(t('step2_h'), 2, floorRows);
+
+  const qLabels = state.quotationRequests.map((qk) => {
+    const q = QUOTATION_ITEMS.find((x) => x.key === qk);
+    if (qk === 'other' && state.otherQuotationText.trim()) return `${labelOf(q)}: ${state.otherQuotationText.trim()}`;
+    return labelOf(q);
+  }).join('، ');
+  makeSec(t('step3_h'), 3, [
+    [t('lbl_quotations'), qLabels || t('none')],
+    [t('lbl_notes'), state.notes.trim() || t('none')],
+    [t('btn_pick_files'), selectedFiles.length ? selectedFiles.map((f) => f.name).join('، ') : t('none')]
+  ]);
+}
+
+function goToStep(step) {
+  currentStep = step;
+  maxVisitedStep = Math.max(maxVisitedStep, step);
+  document.querySelectorAll('[data-step-panel]').forEach((el) => {
+    el.hidden = Number(el.dataset.stepPanel) !== currentStep;
+  });
+  document.querySelectorAll('.step-tab').forEach((btn) => {
+    const s = Number(btn.dataset.step);
+    btn.classList.toggle('is-done', s < currentStep);
+    if (s === currentStep) btn.setAttribute('aria-current', 'step');
+    else btn.removeAttribute('aria-current');
+  });
+  $('prevBtn').hidden = currentStep === 1;
+  $('nextBtn').hidden = currentStep === 4;
+  $('submitBtn').hidden = currentStep !== 4;
+  if (currentStep === 4) renderReview();
+  saveDraft();
+  window.scrollTo({ top: Math.max(0, $('quoteCard').offsetTop - 110), behavior: 'smooth' });
+}
+
+function applyLanguage(next) {
+  lang = next === 'en' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+    el.getAttribute('data-i18n-attr').split(',').forEach((pair) => {
+      const [attr, key] = pair.split(':');
+      if (I18N[lang][key]) el.setAttribute(attr, I18N[lang][key]);
+    });
+  });
+  $('lang-btn').textContent = lang === 'en' ? 'عربي' : 'EN';
+  document.title = lang === 'en' ? 'Request a Quantity & Price Study - ESC Engineering' : 'نموذج طلب دراسة كميات وأسعار - استدامة الهندسية ESC Engineering';
+  renderServiceOptions();
+  renderProjectTypes();
+  renderFloorChoices();
+  renderWorksMatrix();
+  renderQuotationChoices();
+  renderFilesList();
+  if (currentStep === 4) renderReview();
+  try { localStorage.setItem('esc-lang', lang); } catch (e) {}
+}
+
+function syncInputsFromState() {
+  ['ownerName','clientPhone','clientEmail','location','supervisingEngineerName','supervisingEngineerPhone','mechanicalTechName','mechanicalTechPhone','otherQuotationText','notes'].forEach((id) => {
+    $(id).value = state[id] || '';
+  });
+  $('consentCheck').checked = Boolean(state.consentAccepted);
+  $('notesCount').textContent = `${(state.notes || '').length} / 1000`;
+}
+
+// Event wiring
+loadDraft();
+syncInputsFromState();
+
+['ownerName','clientPhone','clientEmail','location','supervisingEngineerName','supervisingEngineerPhone','mechanicalTechName','mechanicalTechPhone','otherQuotationText','notes'].forEach((id) => {
+  $(id).addEventListener('input', (e) => {
+    state[id] = e.target.value;
+    if (id === 'notes') $('notesCount').textContent = `${state.notes.length} / 1000`;
+    setFieldError(id, '');
+    if (id === 'notes') setFieldError('step3Summary', '');
+    saveDraft();
+  });
+});
+
+$('requestedService').addEventListener('change', (e) => {
+  state.requestedService = e.target.value;
+  setFieldError('step3Summary', '');
+  saveDraft();
+});
+
+$('consentCheck').addEventListener('change', (e) => {
+  state.consentAccepted = e.target.checked;
+  setFieldError('consent', '');
+  saveDraft();
+});
+
+$('applyAllBtn').addEventListener('click', () => {
+  if (state.floors.length < 2) return;
+  const source = [...(state.floorWorks[state.floors[0]] || [])];
+  state.floors.forEach((fk) => { state.floorWorks[fk] = [...source]; });
+  renderWorksMatrix();
+  saveDraft();
+});
+
+$('pickDrawingsBtn').addEventListener('click', () => $('drawingsInput').click());
+$('drawingsInput').addEventListener('change', (e) => {
+  const incoming = Array.from(e.target.files || []);
+  const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+  let err = '';
+  for (const file of incoming) {
+    if (selectedFiles.length >= 5) { err = t('err_files_max'); break; }
+    if (!allowed.includes(file.type)) { err = t('err_file_type'); continue; }
+    if (file.size > 10 * 1024 * 1024) { err = t('err_file_size'); continue; }
+    selectedFiles.push(file);
+  }
+  setFieldError('drawings', err);
+  e.target.value = '';
+  renderFilesList();
+});
+
+$('nextBtn').addEventListener('click', () => {
+  if (!validateStep(currentStep)) return;
+  goToStep(Math.min(4, currentStep + 1));
+});
+$('prevBtn').addEventListener('click', () => goToStep(Math.max(1, currentStep - 1)));
+
+document.querySelectorAll('.step-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = Number(btn.dataset.step);
+    if (target < currentStep || (target <= maxVisitedStep && validateStep(currentStep))) {
+      goToStep(target);
+    }
+  });
+});
+
+$('clearFormBtn').addEventListener('click', () => {
+  if (!confirm(t('confirm_clear'))) return;
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  Object.assign(state, {
+    requestedService: '', ownerName: '', clientPhone: '', clientEmail: '', location: '',
+    supervisingEngineerName: '', supervisingEngineerPhone: '', mechanicalTechName: '', mechanicalTechPhone: '',
+    projectType: '', floors: [], floorWorks: {}, quotationRequests: [], otherQuotationText: '', notes: '', consentAccepted: false
+  });
+  selectedFiles = [];
+  maxVisitedStep = 1;
+  syncInputsFromState();
+  applyLanguage(lang);
+  goToStep(1);
+});
+
+async function uploadSelectedDrawings(draftId) {
+  if (!selectedFiles.length) return [];
+  const { firebaseConfig } = await import('./firebase-config.js');
+  const version = '13.5.1';
+  const appSDK = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`);
+  const storageSDK = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-storage.js`);
+  const app = appSDK.getApps().length ? appSDK.getApps()[0] : appSDK.initializeApp(firebaseConfig);
+  const storage = storageSDK.getStorage(app);
+  const uploaded = [];
+  for (const file of selectedFiles) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storagePath = `quote-uploads/${draftId}/${crypto.randomUUID()}-${safeName}`;
+    const ref = storageSDK.ref(storage, storagePath);
+    await storageSDK.uploadBytes(ref, file, { contentType: file.type });
+    uploaded.push({ name: file.name, contentType: file.type, size: file.size, storagePath });
+  }
+  return uploaded;
+}
+
+$('quoteForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (isSubmitting) return;
+  if (!validateStep(1) || !validateStep(2) || !validateStep(3) || !validateStep(4)) return;
+
+  isSubmitting = true;
+  $('submitBtn').disabled = true;
+  const banner = $('submitBanner');
+  banner.dataset.kind = 'info';
+  banner.textContent = t('uploading');
+  banner.hidden = false;
+
+  try {
+    const draftId = crypto.randomUUID();
+    const attachments = await uploadSelectedDrawings(draftId);
+    const payload = {
+      companyWebsite: $('companyWebsite').value,
+      requestedService: state.requestedService || null,
+      language: lang,
+      project: {
+        ownerName: state.ownerName.trim(),
+        phone: normalizePhone(state.clientPhone),
+        email: state.clientEmail.trim(),
+        location: state.location.trim(),
+        projectType: state.projectType,
+        supervisingEngineerName: state.supervisingEngineerName.trim(),
+        supervisingEngineerPhone: state.supervisingEngineerPhone ? normalizePhone(state.supervisingEngineerPhone) : '',
+        mechanicalTechName: state.mechanicalTechName.trim(),
+        mechanicalTechPhone: state.mechanicalTechPhone ? normalizePhone(state.mechanicalTechPhone) : ''
+      },
+      floors: [...state.floors],
+      floorWorks: state.floors.reduce((acc, fk) => {
+        acc[fk] = [...(state.floorWorks[fk] || [])];
+        return acc;
+      }, {}),
+      quotationRequests: {
+        items: [...state.quotationRequests],
+        otherText: state.quotationRequests.includes('other') ? state.otherQuotationText.trim() : ''
+      },
+      notes: state.notes.trim(),
+      attachments,
+      consentAccepted: true
+    };
+
+    const res = await fetch('/api/quote-requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.referenceNumber) {
+      throw new Error(data.error || 'Submission failed');
+    }
+
+    try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
+    $('quoteForm').hidden = true;
+    $('stepper').hidden = true;
+    $('serviceBar').hidden = true;
+    $('clearFormBtn').hidden = true;
+    $('refNumberText').textContent = data.referenceNumber;
+    $('whatsappContinueBtn').href = `https://wa.me/962795807729?text=${encodeURIComponent(t('wa_prefill') + data.referenceNumber)}`;
+    $('successBox').hidden = false;
+  } catch (err) {
+    banner.dataset.kind = 'error';
+    banner.textContent = t('submit_fail');
+    banner.hidden = false;
+  } finally {
+    isSubmitting = false;
+    $('submitBtn').disabled = false;
+  }
+});
+
+// Header menu, language, search
+const menuBtn = $('menu-btn');
+const nav = $('nav');
+menuBtn.addEventListener('click', () => {
+  const open = !nav.classList.contains('is-open');
+  nav.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+$('lang-btn').addEventListener('click', () => applyLanguage(lang === 'ar' ? 'en' : 'ar'));
+$('nav-search').addEventListener('click', () => {
+  $('search').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('search-q').focus({ preventScroll: true });
+});
+$('search').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = $('search-q').value.trim().toLowerCase();
+  const msg = $('search-msg');
+  msg.textContent = '';
+  if (!q) return;
+  const hit = Array.from(document.querySelectorAll('[data-find]')).find((b) => b.textContent.toLowerCase().includes(q));
+  if (!hit) { msg.textContent = t('no_search'); return; }
+  hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+let savedLang = 'ar';
+try { if (localStorage.getItem('esc-lang') === 'en') savedLang = 'en'; } catch (e) {}
+applyLanguage(savedLang);
+goToStep(currentStep);
+</script>
+</body>
+</html>
+

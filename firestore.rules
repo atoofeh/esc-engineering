@@ -1,0 +1,122 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: quoteRequests
+// Document ID: auto-generated Firestore ID
+// Access:
+//   - Created server-side only (Vercel Serverless Function via Firebase Admin SDK).
+//   - Client create and delete are strictly denied.
+//   - Authenticated admins (custom claim admin == true) may read and update
+//     only `status` and `internal.{followUpEngineer, internalNotes, updatedAt}`.
+// Fields:
+//   - referenceNumber: string (required, immutable) - e.g., "ESC-2026-0001"
+//   - ammanDate: string (required, immutable) - YYYY-MM-DD in Asia/Amman
+//   - createdAt: timestamp (required, immutable)
+//   - status: string (required, mutable) - one of ['new', 'under_study', 'quote_sent', 'won', 'lost']
+//   - requestedService: string | null (optional, immutable)
+//   - language: string (required, immutable) - 'ar' | 'en'
+//   - project: map (required, immutable) - owner/contact/project details
+//   - floors: list (required, immutable)
+//   - floorWorks: map (required, immutable)
+//   - quotationRequests: map (required, immutable)
+//   - notes: string (required, immutable)
+//   - attachments: list (required, immutable)
+//   - consentAccepted: bool (required, immutable)
+//   - internal: map (required, mutable fields only)
+//       - followUpEngineer: string (required, 0..160 chars)
+//       - internalNotes: string (required, 0..5000 chars)
+//       - updatedAt: timestamp (required)
+//
+// Collection: counters
+// Document ID: e.g., quoteRequests_{year}
+// Access: Server-side only via Firebase Admin SDK (all client access denied).
+//
+// Collection: rateLimits
+// Document ID: SHA-256 IP hash prefix
+// Access: Server-side only via Firebase Admin SDK (all client access denied).
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user has the trusted admin custom claim
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // Validate string type and bounded length (prevents 1MB DoS payloads)
+    function isValidBoundedString(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // Validate allowed quote request workflow statuses
+    function isValidQuoteStatus(status) {
+      return status is string &&
+             status in ['new', 'under_study', 'quote_sent', 'won', 'lost'];
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate admin updates to quoteRequests:
+    // - Only top-level `status` and `internal` may be modified
+    // - `status` must be a valid workflow status
+    // - `internal` must contain only `followUpEngineer`, `internalNotes`, and `updatedAt`
+    //   with strict types and string length limits
+    function isValidQuoteRequestUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'internal']) &&
+             isValidQuoteStatus(request.resource.data.status) &&
+             request.resource.data.internal is map &&
+             request.resource.data.internal.keys().hasAll(['followUpEngineer', 'internalNotes', 'updatedAt']) &&
+             request.resource.data.internal.keys().hasOnly(['followUpEngineer', 'internalNotes', 'updatedAt']) &&
+             isValidBoundedString(request.resource.data.internal.followUpEngineer, 0, 160) &&
+             isValidBoundedString(request.resource.data.internal.internalNotes, 0, 5000) &&
+             request.resource.data.internal.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Quote Requests: Admin read & restricted workflow/internal update only
+    match /quoteRequests/{requestId} {
+      allow read: if isAdmin();
+      allow update: if isAdmin() && isValidQuoteRequestUpdate();
+      allow create, delete: if false;
+    }
+
+    // Sequential Counters: Admin SDK only
+    match /counters/{counterId} {
+      allow read, write: if false;
+    }
+
+    // API Rate Limits: Admin SDK only
+    match /rateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    // Default deny-all fallback for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
