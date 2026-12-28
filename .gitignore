@@ -4,3 +4,4 @@
 .vercel
 .firebase
 *.zip
+node_modules/

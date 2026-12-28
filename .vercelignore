@@ -2,7 +2,6 @@
 .firebase
 .firebaserc
 firebase.json
-*.pdf
 *.zip
 *.md
 firebase-config.example.js

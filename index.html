@@ -82,6 +82,10 @@ html[lang="en"] .pill--sm{font-size:.88rem}
 .hero__cap{position:absolute;z-index:1;inset-inline:0;bottom:clamp(34px,5.6vw,62px);margin-inline:auto}
 .hero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.3vw,2.15rem);line-height:1.5;color:#fff;margin:0;text-shadow:0 2px 5px rgba(0,0,0,.65);text-wrap:balance}
 html[lang="en"] .hero__title{text-transform:uppercase}
+.hero__actions{margin-top:18px}
+.nav__cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 16px;border-radius:20px;background:var(--brand);color:#fff!important;font-size:.9rem!important;white-space:nowrap}
+.nav__cta:hover{background:var(--brand-dark);color:#fff!important}
+.footer__cta{margin-top:20px}
 
 /* ---------- Menu bar: grey trapezoid, sticks to the top ---------- */
 .navbar{position:sticky;top:0;z-index:60;width:min(1240px,100%);height:100px;margin-inline:auto}
@@ -292,7 +296,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
 <section class="hero" id="home" aria-label="&#1589;&#1608;&#1585;&#1577; &#1606;&#1592;&#1575;&#1605; &#1575;&#1604;&#1578;&#1583;&#1601;&#1574;&#1577; &#1575;&#1604;&#1571;&#1585;&#1590;&#1610;&#1577;" data-i18n-attr="aria-label:hero_label">
   <img class="hero__image" src="assets/hero-underfloor-home.webp" alt="" aria-hidden="true">
   <div class="hero__shade" aria-hidden="true"></div>
-  <div class="wrap hero__cap"><h1 class="hero__title" data-i18n="hero1">استدامة الهندسية لحلول التدفئة والميكانيك المتكاملة</h1></div>
+  <div class="wrap hero__cap"><h1 class="hero__title" data-i18n="hero1">استدامة الهندسية لحلول التدفئة والميكانيك المتكاملة</h1><div class="hero__actions"><a class="pill" href="/request-quote" data-i18n="cta_quote">اطلب عرض سعر</a></div></div>
 </section>
 
 <!-- Menu bar -->
@@ -309,6 +313,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
         <li><a href="#products" data-i18n="nav_products">المنتجات</a></li>
         <li><a href="#why" data-i18n="nav_why">لماذا استدامة</a></li>
         <li><a href="#contact" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li><a class="nav__cta" href="/request-quote" data-i18n="nav_quote">اطلب عرض سعر</a></li>
       </ul>
     </nav>
     <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch to English">EN</button>
@@ -392,7 +397,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
           <div class="svc__box">
             <h3 data-i18n="svc1_t">الأعمال الصحية والميكانيكية</h3>
             <p data-i18n="svc1_p">تصميم وتنفيذ التمديدات الصحية والأنظمة الميكانيكية للمباني.</p>
-            <a class="pill pill--sm" href="#contact" data-i18n="svc_btn">اطلب الخدمة</a>
+            <a class="pill pill--sm" href="/request-quote?service=plumbing_mechanical" data-i18n="svc_btn">اطلب الخدمة</a>
           </div>
         </article>
         <article class="svc" data-find>
@@ -400,7 +405,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
           <div class="svc__box">
             <h3 data-i18n="svc2_t">الهيت بامب</h3>
             <p data-i18n="svc2_p">توريد وتركيب أنظمة المضخات الحرارية للتدفئة والتبريد وتسخين المياه.</p>
-            <a class="pill pill--sm" href="#contact" data-i18n="svc_btn">اطلب الخدمة</a>
+            <a class="pill pill--sm" href="/request-quote?service=heat_pump" data-i18n="svc_btn">اطلب الخدمة</a>
           </div>
         </article>
         <article class="svc" data-find>
@@ -408,7 +413,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
           <div class="svc__box">
             <h3 data-i18n="svc3_t">تدفئة المسابح والجاكوزي</h3>
             <p data-i18n="svc3_p">أنظمة تدفئة تحافظ على حرارة مريحة لمياه المسابح والجاكوزي.</p>
-            <a class="pill pill--sm" href="#contact" data-i18n="svc_btn">اطلب الخدمة</a>
+            <a class="pill pill--sm" href="/request-quote?service=pool_jacuzzi" data-i18n="svc_btn">اطلب الخدمة</a>
           </div>
         </article>
         <article class="svc" data-find>
@@ -416,7 +421,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
           <div class="svc__box">
             <h3 data-i18n="svc4_t">أنظمة التدفئة تحت البلاط</h3>
             <p data-i18n="svc4_p">تمديد شبكات التدفئة الأرضية لتوزيع متساوٍ للحرارة في المكان.</p>
-            <a class="pill pill--sm" href="#contact" data-i18n="svc_btn">اطلب الخدمة</a>
+            <a class="pill pill--sm" href="/request-quote?service=underfloor_heating" data-i18n="svc_btn">اطلب الخدمة</a>
           </div>
         </article>
       </div>
@@ -454,6 +459,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
         <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/962795807729" target="_blank" rel="noopener" data-i18n="ft_wa">راسلنا عبر واتساب</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ft_loc">&#1593;&#1605;&#1575;&#1606; - &#1571;&#1605; &#1575;&#1604;&#1587;&#1605;&#1575;&#1602; - &#1588;&#1575;&#1585;&#1593; &#1575;&#1604;&#1606;&#1575;&#1605;&#1610;&#1577;</span></li>
       </ul>
+      <div class="footer__cta"><a class="pill pill--sm" href="/request-quote" data-i18n="cta_quote">اطلب عرض سعر</a></div>
     </div>
     <div class="footer__about" data-find>
       <h2 data-i18n="ft_about_h">عن الشركة</h2>
@@ -498,7 +504,7 @@ html[dir="ltr"] .footer__bottom::before{clip-path:polygon(0 0,calc(100% - 40px) 
   var EN = {
     hero1: 'ESC Engineering: Integrated Heating & Mechanical Solutions',
     hero2: 'Quality .. Expertise .. Sustainable Solutions',
-    nav_home: 'Home', nav_about: 'About Us', nav_services: 'Services', nav_products: 'Products', nav_why: 'Why ESC', nav_contact: 'Contact Us',
+    nav_home: 'Home', nav_about: 'About Us', nav_services: 'Services', nav_products: 'Products', nav_why: 'Why ESC', nav_contact: 'Contact Us', nav_quote: 'Request a Quote', cta_quote: 'Request a Quote',
     about_h: 'About Us',
     about_p: 'ESC Engineering for heating and mechanical works. We deliver integrated engineering solutions of high quality, backed by years of experience in heating and mechanical systems.',
     about_btn: 'Learn More',

@@ -4,14 +4,25 @@
       "emailPassword": true
     }
   },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
   "hosting": {
     "public": ".",
+    "cleanUrls": true,
     "ignore": [
       "firebase.json",
+      "firestore.rules",
+      "storage.rules",
+      "api/**",
+      "package.json",
+      "package-lock.json",
       "*-firebase-adminsdk-*.json",
       "**/.*",
       "**/node_modules/**",
-      "*.pdf",
       "*.zip",
       "*.md",
       "firebase-config.example.js",
