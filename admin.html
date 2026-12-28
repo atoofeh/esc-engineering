@@ -542,10 +542,24 @@ function renderQuoteDetail(r) {
   detail.querySelectorAll('[data-dl-att]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const att = atts[Number(btn.dataset.dlAtt)];
-      if (!att || !storageApi || !storage) return;
+      if (!att || !auth?.currentUser) return;
       try {
-        const url = await storageApi.getDownloadURL(storageApi.ref(storage, att.storagePath));
-        window.open(url, '_blank', 'noopener');
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch(`/api/download-drawing?path=${encodeURIComponent(att.storagePath)}`, {
+          headers: { Authorization: `Bearer ${idToken}` }
+        });
+        if (!res.ok) throw new Error('Download failed');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.download = att.name || 'drawing';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       } catch (err) {
         alert('تعذر تنزيل الملف.');
       }
@@ -655,11 +669,9 @@ async function start() {
     const appSDK = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`);
     authApi = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`);
     dbApi = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`);
-    storageApi = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-storage.js`);
     const app = appSDK.initializeApp(firebaseConfig);
     auth = authApi.getAuth(app);
     db = dbApi.getFirestore(app);
-    storage = storageApi.getStorage(app);
     await authApi.setPersistence(auth, authApi.browserSessionPersistence);
     submit.disabled = false;
     reset.disabled = false;

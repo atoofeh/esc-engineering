@@ -5,3 +5,5 @@
 .firebase
 *.zip
 node_modules/
+
+.env*

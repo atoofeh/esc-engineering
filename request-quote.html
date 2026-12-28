@@ -1223,19 +1223,16 @@ $('clearFormBtn').addEventListener('click', () => {
 
 async function uploadSelectedDrawings(draftId) {
   if (!selectedFiles.length) return [];
-  const { firebaseConfig } = await import('./firebase-config.js');
-  const version = '13.5.1';
-  const appSDK = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`);
-  const storageSDK = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-storage.js`);
-  const app = appSDK.getApps().length ? appSDK.getApps()[0] : appSDK.initializeApp(firebaseConfig);
-  const storage = storageSDK.getStorage(app);
+  const { upload } = await import('https://esm.sh/@vercel/blob@2/client');
   const uploaded = [];
   for (const file of selectedFiles) {
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const storagePath = `quote-uploads/${draftId}/${crypto.randomUUID()}-${safeName}`;
-    const ref = storageSDK.ref(storage, storagePath);
-    await storageSDK.uploadBytes(ref, file, { contentType: file.type });
-    uploaded.push({ name: file.name, contentType: file.type, size: file.size, storagePath });
+    const targetPath = `quote-uploads/${draftId}/${crypto.randomUUID()}-${safeName}`;
+    const blob = await upload(targetPath, file, {
+      access: 'private',
+      handleUploadUrl: '/api/upload-drawing'
+    });
+    uploaded.push({ name: file.name, contentType: file.type, size: file.size, storagePath: blob.pathname });
   }
   return uploaded;
 }
