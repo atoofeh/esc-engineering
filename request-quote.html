@@ -676,23 +676,10 @@ function isValidEmail(raw) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw || '').trim());
 }
 
-function saveDraft() {
-  try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ state, currentStep, maxVisitedStep }));
-  } catch (e) {}
-}
-
 function loadDraft() {
+  // Remove drafts saved by older versions. Keep current form data in memory only.
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.state) {
-        Object.assign(state, parsed.state);
-        currentStep = Math.min(4, Math.max(1, Number(parsed.currentStep) || 1));
-        maxVisitedStep = Math.min(4, Math.max(currentStep, Number(parsed.maxVisitedStep) || 1));
-      }
-    }
+    localStorage.removeItem(DRAFT_KEY);
   } catch (e) {}
   const params = new URLSearchParams(location.search);
   const svc = params.get('service');
@@ -727,7 +714,6 @@ function renderProjectTypes() {
     input.addEventListener('change', () => {
       state.projectType = pt.key;
       setFieldError('projectType', '');
-      saveDraft();
     });
     const span = document.createElement('span');
     span.textContent = labelOf(pt);
@@ -755,7 +741,6 @@ function renderFloorChoices() {
       }
       setFieldError('floors', '');
       renderWorksMatrix();
-      saveDraft();
     });
     const span = document.createElement('span');
     span.textContent = labelOf(fl);
@@ -783,7 +768,6 @@ function toggleFloorWork(floorKey, workKey, checked) {
   if (!checked) state.floorWorks[floorKey] = arr.filter((k) => k !== workKey);
   else state.floorWorks[floorKey] = arr;
   updateEmptyFloorReminder();
-  saveDraft();
 }
 
 function renderWorksMatrix() {
@@ -921,7 +905,6 @@ function renderQuotationChoices() {
       $('otherQuotationWrap').hidden = !state.quotationRequests.includes('other');
       setFieldError('otherQuotationText', '');
       setFieldError('step3Summary', '');
-      saveDraft();
     });
     const sp = document.createElement('span');
     sp.textContent = labelOf(q);
@@ -1103,7 +1086,6 @@ function goToStep(step) {
   $('nextBtn').hidden = currentStep === 4;
   $('submitBtn').hidden = currentStep !== 4;
   if (currentStep === 4) renderReview();
-  saveDraft();
   window.scrollTo({ top: Math.max(0, $('quoteCard').offsetTop - 110), behavior: 'smooth' });
 }
 
@@ -1151,20 +1133,17 @@ syncInputsFromState();
     if (id === 'notes') $('notesCount').textContent = `${state.notes.length} / 1000`;
     setFieldError(id, '');
     if (id === 'notes') setFieldError('step3Summary', '');
-    saveDraft();
   });
 });
 
 $('requestedService').addEventListener('change', (e) => {
   state.requestedService = e.target.value;
   setFieldError('step3Summary', '');
-  saveDraft();
 });
 
 $('consentCheck').addEventListener('change', (e) => {
   state.consentAccepted = e.target.checked;
   setFieldError('consent', '');
-  saveDraft();
 });
 
 $('applyAllBtn').addEventListener('click', () => {
@@ -1172,7 +1151,6 @@ $('applyAllBtn').addEventListener('click', () => {
   const source = [...(state.floorWorks[state.floors[0]] || [])];
   state.floors.forEach((fk) => { state.floorWorks[fk] = [...source]; });
   renderWorksMatrix();
-  saveDraft();
 });
 
 $('pickDrawingsBtn').addEventListener('click', () => $('drawingsInput').click());
